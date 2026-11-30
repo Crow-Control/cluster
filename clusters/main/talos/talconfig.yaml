@@ -48,25 +48,25 @@ nodes:
               gateway: ${GATEWAY}
           vip:
             ip: ${VIP}
-    - hostname: k8s-control-0
-      ipAddress: ${MASTER2IP}
-      controlPlane: true
-      nameservers:
-        - 192.168.10.21
-        - 1.1.1.1
-      installDiskSelector:
-        size:  ">= 100GB"
-      networkInterfaces:
-        # suffix is the adapter mac adres.
-        - deviceSelector:
-            busPath: "0*"
-          addresses:
-            - ${MASTER2IP}/24
-          routes:
-            - network: 0.0.0.0/0
-              gateway: ${GATEWAY}
-          vip:
-            ip: ${VIP}
+    # - hostname: k8s-control-0
+    #   ipAddress: ${MASTER2IP}
+    #   controlPlane: true
+    #   nameservers:
+    #     - 192.168.10.21
+    #     - 1.1.1.1
+    #   installDiskSelector:
+    #     size:  ">= 100GB"
+    #   networkInterfaces:
+    #     # suffix is the adapter mac adres.
+    #     - deviceSelector:
+    #         busPath: "0*"
+    #       addresses:
+    #         - ${MASTER2IP}/24
+    #       routes:
+    #         - network: 0.0.0.0/0
+    #           gateway: ${GATEWAY}
+    #       vip:
+    #         ip: ${VIP}
     # - hostname: k8s-control-2
     #   ipAddress: ${MASTER2IP}
     #   controlPlane: true
@@ -104,29 +104,29 @@ nodes:
     #       vip:
     #         ip: ${VIP}
     - hostname: k8s-worker-0
-      ipAddress: 192.168.10.51
+      ipAddress: 192.168.10.52
       nameservers:
         - 192.168.10.21
         - 1.1.1.1
       installDiskSelector:
         size:  ">= 100GB"
-    - hostname: k8s-worker-1
-      ipAddress: 192.168.10.111
-      nameservers:
-        - 192.168.10.21
-        - 1.1.1.1
-      installDiskSelector:
-        size:  ">= 100GB"
-      machineSpec:
-        mode: metal
-        arch: amd64
-        useUKI: true
-        secureboot: true
-      schematic:
-          customization:
-              systemExtensions:
-                  officialExtensions:
-                      - siderolabs/util-linux-tools
+    # - hostname: k8s-worker-1
+    #   ipAddress: 192.168.10.111
+    #   nameservers:
+    #     - 192.168.10.21
+    #     - 1.1.1.1
+    #   installDiskSelector:
+    #     size:  ">= 100GB"
+    #   machineSpec:
+    #     mode: metal
+    #     arch: amd64
+    #     useUKI: true
+    #     secureboot: true
+    #   schematic:
+    #       customization:
+    #           systemExtensions:
+    #               officialExtensions:
+    #                   - siderolabs/util-linux-tools
 
     # - hostname: k8s-worker-2
     #   ipAddress: 192.168.10.121
