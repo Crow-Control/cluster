@@ -9,7 +9,7 @@ spec:
     chart:
         spec:
             chart: gha-runner-scale-set
-            version: 0.13.0
+            version: 0.15.1
             sourceRef:
                 kind: HelmRepository
                 name: actions-runner-controller
@@ -25,8 +25,8 @@ spec:
         - name: actions-runner-controller
           namespace: gha
     values:
-        minRunners: 8
-        maxRunners: 24
+        minRunners: 4
+        maxRunners: 12
         githubConfigSecret: ENC[AES256_GCM,data:LtxMJzzC0sh88Er2AA==,iv:9tr4O3pCPf/Udj4LndI6TebyX2kJdZ0fZwDYaLbXq4g=,tag:NRik2NWsR5UoNJYGAQcIsA==,type:str]
         githubConfigUrl: https://github.com/trueforge-org
         controllerServiceAccount:
@@ -52,7 +52,7 @@ spec:
                       emptyDir: {}
                 containers:
                     - name: runner
-                      image: oci.trueforge.org/containerforge/actions-runner:2.334.0
+                      image: oci.trueforge.org/containerforge/actions-runner:2.338.2
                       command:
                         - /home/runner/run.sh
                       env:
@@ -79,7 +79,7 @@ sops:
             NXpwOTlqcVB6MTVHeDdZdHRkaW9MSk0KYhRgfX2uDUc3IGjmdF+6eNRb2p/XXV4f
             irM6dRnRubcS8otnsQIp2HpVw1p3sZ2EyO/bBvlwzBOjU0VGZtPNcA==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-24T13:16:13Z"
-    mac: ENC[AES256_GCM,data:Li0R470AsCAvTG6Zs6A/xVg2KXJZ9WMtJQ03HNdUOeYYD+HCtsw1VpEh9k5+PwqZEHsEdH2/vjshQh08OURLcEGHolpI5yxpljPgK2WOpMJVhlNaY7G4fU2Vsnr+7zZK3fJeMDRz2+UycUUEE3ZbEK5uzWbMqKXqsf+RE2PGcjw=,iv:56SCpvqWNav3PSrCM9la+q2DkXb5fFHZHGOunWEXtpY=,tag:ccwOryIX+IOoznyadQtyig==,type:str]
+    lastmodified: "2026-11-30T16:41:49Z"
+    mac: ENC[AES256_GCM,data:+KTcHK3Ia9vrXERCuiTMTDsevpko8uX7CO0IDgh5NSk5opkcqQjM8YeF7ksGqsHtrFGgCMYbdTRKruOnsbgSSh5/cWlD3/rzbCEY5byn1X+6QurNCjJx5+T8JAuRKWQEn13RIh4PoIZL0XqzZT7tyA9SOZWOjuLwMM9RLNu1HqE=,iv:3inRr7nsuDGNUQx0jYW6rvu9/SNITcqpPEMLXi5DGtk=,tag:mCG/8jRIDHpcVWSyfjI3Mg==,type:str]
     encrypted_regex: ((?i)(displayname|email|pass|ca|id|bootstraptoken|secretboxencryptionsecret|secrets|secrets|password|cert|secret($|[^N])|key|token|^data$|^stringData))
     version: 3.11.0
