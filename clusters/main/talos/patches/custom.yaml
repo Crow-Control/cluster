@@ -41,7 +41,7 @@
         - https://cgr.io
     docker.io:
       endpoints:
-        - http://192.168.30.21:5000
+        - http://192.168.10.63:5000
         - http://192.168.10.209:5000
         - http://192.168.10.208:5000
         - https://mirror.gcr.io
@@ -49,7 +49,7 @@
         - https://docker.io
     registry-1.docker.io:
       endpoints:
-        - http://192.168.30.21:5000
+        - http://192.168.10.63:5000
         - http://192.168.10.209:5000
         - http://192.168.10.208:5000
         - https://mirror.gcr.io
@@ -84,6 +84,7 @@
         - https://k8s.gcr.io
     tccr.io:
       endpoints:
+        - http://192.168.10.64:5001
         - http://192.168.10.209:5000
         - https://quay.io
         - https://tccr.io
