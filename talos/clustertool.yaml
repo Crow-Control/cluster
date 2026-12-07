@@ -6,9 +6,9 @@ kind: ClusterConfig
 clusterName: main
 
 # renovate: datasource=github-releases depName=siderolabs/talos
-talosVersion: v1.14.7
+talosVersion: v1.15.0-beta.1
 # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
-kubernetesVersion: v1.37.3
+kubernetesVersion: v1.38.0-rc.0
 
 nodes:
   - name: control-1
@@ -33,7 +33,7 @@ nodes:
 bootstrap:
   crd:
     - kube-prometheus-stack
-    - envoy-gateway
+    # - envoy-gateway
   steps:
     - manifest: kubernetes/config/cluster-secrets.sops.yaml
     - manifest: kubernetes/apps/flux-system/flux-instance/app/deploy-key.sops.yaml
@@ -45,7 +45,7 @@ bootstrap:
     #- chart: metallb-config
     #- chart: snapshot-controller
     #- chart: longhorn
-    - manifest: kubernetes/apps/system/longhorn/app/volumeSnapshotClass.yaml
+   # - manifest: kubernetes/apps/system/longhorn/app/volumeSnapshotClass.yaml
     #- chart: volsync
     #- chart: cloudnative-pg
     #- chart: plugin-barman-cloud

@@ -9,7 +9,7 @@ apiVersion: v1alpha1
 kind: KubeAPIServerConfig
 certExtraSANs:
   - 127.0.0.1
-  - ${VIP}
+  - 192.168.30.51
 extraArgs:
   enable-aggregator-routing: "true"
 ---

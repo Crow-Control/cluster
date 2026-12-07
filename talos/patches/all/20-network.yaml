@@ -1,6 +1,7 @@
 apiVersion: v1alpha1
 kind: ResolverConfig
 nameservers:
+  - address: 192.168.30.1
   - address: 1.1.1.1
   - address: 8.8.8.8
 hostDNS:

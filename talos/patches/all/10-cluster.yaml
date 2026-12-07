@@ -2,7 +2,7 @@
 machine:
   certSANs:
     - 127.0.0.1
-    - ${VIP}
+    - 192.168.30.51
 ---
 apiVersion: v1alpha1
 kind: KubeNetworkConfig
