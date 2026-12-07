@@ -1,13 +1,8 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - system-upgrade
+  # - system-upgrade
   - cert-manager/ks.yaml
   - clusterissuer/ks.yaml
-  - kubernetes-reflector/ks.yaml
-  # - metallb/ks.yaml
-  # - metallb-config/ks.yaml
   - openebs/ks.yaml
-  # - snapshot-controller/ks.yaml
-  # - valkey-operator/ks.yaml
   - actions-runner-controller/ks.yaml
