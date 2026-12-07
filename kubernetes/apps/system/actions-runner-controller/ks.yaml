@@ -5,7 +5,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 10m
-  path: clusters/main/kubernetes/core/actions-runner-controller/app
+  path: kubernetes/apps/system/actions-runner-controller/app
   prune: true
   sourceRef:
     kind: GitRepository

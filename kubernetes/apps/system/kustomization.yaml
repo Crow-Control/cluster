@@ -5,8 +5,9 @@ resources:
   - cert-manager/ks.yaml
   - clusterissuer/ks.yaml
   - kubernetes-reflector/ks.yaml
-  - metallb/ks.yaml
-  - metallb-config/ks.yaml
+  # - metallb/ks.yaml
+  # - metallb-config/ks.yaml
   - openebs/ks.yaml
-  - snapshot-controller/ks.yaml
-  - valkey-operator/ks.yaml
+  # - snapshot-controller/ks.yaml
+  # - valkey-operator/ks.yaml
+  - actions-runner-controller/ks.yaml
