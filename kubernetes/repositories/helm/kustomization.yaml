@@ -13,3 +13,4 @@ resources:
   - openebs.yaml
   - prometheus-community.yaml
   - truecharts.yaml
+  - actions-runner-controller.yaml

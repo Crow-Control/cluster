@@ -2,6 +2,7 @@ apiVersion: v1alpha1
 kind: RegistryMirrorConfig
 name: docker.io
 endpoints:
+  - url: http://192.168.30.73:5000
   - url: https://mirror.gcr.io
   - url: https://registry-1.docker.io
   - url: https://docker.io
@@ -10,6 +11,7 @@ apiVersion: v1alpha1
 kind: RegistryMirrorConfig
 name: registry-1.docker.io
 endpoints:
+  - url: http://192.168.30.73:5000
   - url: https://mirror.gcr.io
   - url: https://registry-1.docker.io
 ---
@@ -23,8 +25,9 @@ apiVersion: v1alpha1
 kind: RegistryMirrorConfig
 name: oci.trueforge.org
 endpoints:
-  - url: https://quay.io
+  - url: http://192.168.30.74:5001
   - url: https://oci.trueforge.org
+  - url: https://quay.io
 ---
 apiVersion: v1alpha1
 kind: RegistryMirrorConfig
