@@ -59,7 +59,7 @@ spec:
                         - name: ACTIONS_RUNNER_REQUIRE_JOB_CONTAINER
                           value: "false"
                         - name: ACTIONS_RESULTS_URL
-                          value: http://192.168.10.71:3666
+                          value: http://192.168.10.75:3666
                       volumeMounts:
                         - name: config
                           mountPath: /config
