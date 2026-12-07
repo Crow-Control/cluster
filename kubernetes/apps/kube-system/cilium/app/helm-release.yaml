@@ -1,0 +1,67 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cilium
+  namespace: kube-system
+  annotations:
+    meta.helm.sh/release-name: cilium
+    meta.helm.sh/release-namespace: kube-system
+  labels:
+    app.kubernetes.io/managed-by: Helm
+spec:
+  interval: 1h
+  chart:
+    spec:
+      chart: cilium
+      version: 1.20.5
+      sourceRef:
+        kind: HelmRepository
+        name: cilium
+        namespace: flux-system
+  values:
+    # autoDirectNodeRoutes: true
+    # routingMode: native
+    envoy:
+      enabled: false
+    hubble:
+      enabled: false
+    ipv4NativeRoutingCIDR: ${PODNET}
+    securityContext:
+      privileged: true
+      capabilities:
+        ciliumAgent:
+          - CHOWN
+          - KILL
+          - NET_ADMIN
+          - NET_RAW
+          - IPC_LOCK
+          - SYS_ADMIN
+          - SYS_RESOURCE
+          - DAC_OVERRIDE
+          - FOWNER
+          - SETGID
+          - SETUID
+        cleanCiliumState:
+          - NET_ADMIN
+          - SYS_ADMIN
+          - SYS_RESOURCE
+    cgroup:
+      # Talos already mounts cgroup v2 at /sys/fs/cgroup.
+      autoMount:
+        enabled: false
+      hostRoot: /sys/fs/cgroup
+    endpointRoutes:
+      enabled: true
+    ipam:
+      mode: kubernetes
+    k8sServiceHost: 127.0.0.1
+    k8sServicePort: 7445
+    kubeProxyReplacement: true
+    kubeProxyReplacementHealthzBindAddr: 0.0.0.0:10256
+    localRedirectPolicies:
+      enabled: true
+    operator:
+      rollOutPods: true
+      # Set to 2 for high availability on multi-node clusters.
+      replicas: 1
+    rollOutCiliumPods: true
