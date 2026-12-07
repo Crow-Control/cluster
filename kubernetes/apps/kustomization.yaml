@@ -4,4 +4,4 @@ resources:
   - flux-system
   - kube-system
   - system
-  # - other
+  - other
