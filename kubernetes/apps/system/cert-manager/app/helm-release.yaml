@@ -16,7 +16,7 @@ spec:
   values:
     crds:
       enabled: true
-    dns01RecursiveNameservers: "1.1.1.1:53,1.0.0.1:53"
+    dns01RecursiveNameservers: "192.168.30.1:53,1.1.1.1:53,1.0.0.1:53"
     dns01RecursiveNameserversOnly: false
     enableCertificateOwnerRef: true
     config:
